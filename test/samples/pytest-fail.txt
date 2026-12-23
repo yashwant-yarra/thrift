@@ -1,0 +1,96 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3.13
+cachedir: .pytest_cache
+rootdir: /work/py
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 61 items
+
+test_calc.py::test_add[0] PASSED                                         [  1%]
+test_calc.py::test_add[1] PASSED                                         [  3%]
+test_calc.py::test_add[2] PASSED                                         [  4%]
+test_calc.py::test_add[3] PASSED                                         [  6%]
+test_calc.py::test_add[4] PASSED                                         [  8%]
+test_calc.py::test_add[5] PASSED                                         [  9%]
+test_calc.py::test_add[6] PASSED                                         [ 11%]
+test_calc.py::test_add[7] FAILED                                         [ 13%]
+test_calc.py::test_add[8] PASSED                                         [ 14%]
+test_calc.py::test_add[9] PASSED                                         [ 16%]
+test_calc.py::test_add[10] PASSED                                        [ 18%]
+test_calc.py::test_add[11] PASSED                                        [ 19%]
+test_calc.py::test_add[12] PASSED                                        [ 21%]
+test_calc.py::test_add[13] PASSED                                        [ 22%]
+test_calc.py::test_add[14] PASSED                                        [ 24%]
+test_calc.py::test_add[15] PASSED                                        [ 26%]
+test_calc.py::test_add[16] PASSED                                        [ 27%]
+test_calc.py::test_add[17] PASSED                                        [ 29%]
+test_calc.py::test_add[18] PASSED                                        [ 31%]
+test_calc.py::test_add[19] PASSED                                        [ 32%]
+test_calc.py::test_add[20] PASSED                                        [ 34%]
+test_calc.py::test_add[21] PASSED                                        [ 36%]
+test_calc.py::test_add[22] PASSED                                        [ 37%]
+test_calc.py::test_add[23] PASSED                                        [ 39%]
+test_calc.py::test_add[24] PASSED                                        [ 40%]
+test_calc.py::test_add[25] PASSED                                        [ 42%]
+test_calc.py::test_add[26] PASSED                                        [ 44%]
+test_calc.py::test_add[27] PASSED                                        [ 45%]
+test_calc.py::test_add[28] PASSED                                        [ 47%]
+test_calc.py::test_add[29] PASSED                                        [ 49%]
+test_calc.py::test_add[30] PASSED                                        [ 50%]
+test_calc.py::test_add[31] PASSED                                        [ 52%]
+test_calc.py::test_add[32] PASSED                                        [ 54%]
+test_calc.py::test_add[33] PASSED                                        [ 55%]
+test_calc.py::test_add[34] PASSED                                        [ 57%]
+test_calc.py::test_add[35] PASSED                                        [ 59%]
+test_calc.py::test_add[36] PASSED                                        [ 60%]
+test_calc.py::test_add[37] PASSED                                        [ 62%]
+test_calc.py::test_add[38] PASSED                                        [ 63%]
+test_calc.py::test_add[39] PASSED                                        [ 65%]
+test_calc.py::test_add[40] PASSED                                        [ 67%]
+test_calc.py::test_add[41] PASSED                                        [ 68%]
+test_calc.py::test_add[42] PASSED                                        [ 70%]
+test_calc.py::test_add[43] PASSED                                        [ 72%]
+test_calc.py::test_add[44] PASSED                                        [ 73%]
+test_calc.py::test_add[45] PASSED                                        [ 75%]
+test_calc.py::test_add[46] PASSED                                        [ 77%]
+test_calc.py::test_add[47] PASSED                                        [ 78%]
+test_calc.py::test_add[48] PASSED                                        [ 80%]
+test_calc.py::test_add[49] PASSED                                        [ 81%]
+test_calc.py::test_add[50] PASSED                                        [ 83%]
+test_calc.py::test_add[51] PASSED                                        [ 85%]
+test_calc.py::test_add[52] PASSED                                        [ 86%]
+test_calc.py::test_add[53] PASSED                                        [ 88%]
+test_calc.py::test_add[54] PASSED                                        [ 90%]
+test_calc.py::test_add[55] PASSED                                        [ 91%]
+test_calc.py::test_add[56] PASSED                                        [ 93%]
+test_calc.py::test_add[57] PASSED                                        [ 95%]
+test_calc.py::test_add[58] PASSED                                        [ 96%]
+test_calc.py::test_add[59] PASSED                                        [ 98%]
+test_calc.py::test_boom FAILED                                           [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_add[7] __________________________________
+
+a = 7
+
+    @pytest.mark.parametrize("a", range(60))
+    def test_add(a):
+>       assert add(a, 2) == a + 2
+E       assert 10 == (7 + 2)
+E        +  where 10 = add(7, 2)
+
+test_calc.py:8: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  calc:test_calc.py:4 adding 7 2
+__________________________________ test_boom ___________________________________
+
+    def test_boom():
+        data = {"x": 1}
+>       assert data["y"] == 1
+               ^^^^^^^^^
+E       KeyError: 'y'
+
+test_calc.py:11: KeyError
+=========================== short test summary info ============================
+FAILED test_calc.py::test_add[7] - assert 10 == (7 + 2)
+FAILED test_calc.py::test_boom - KeyError: 'y'
+========================= 2 failed, 59 passed in 0.07s =========================

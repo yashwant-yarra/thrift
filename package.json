@@ -1,0 +1,9 @@
+{
+  "name": "thrift",
+  "version": "1.0.0",
+  "description": "Spend less of your Claude Code, Codex and Antigravity limits",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

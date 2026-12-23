@@ -1,0 +1,797 @@
+
+> web@0.0.0 test:jest
+> jest
+
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151001: [0mIf you have issues related to imports, you should consider setting `esModuleInterop` to `true` in your TypeScript configuration file (usually `tsconfig.json`). See https://blogs.msdn.microsoft.com/typescript/2018/01/31/announcing-typescript-2-7/#easier-ecmascript-module-interoperability for more information.
+PASS src/cart11.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart11.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart11.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart11.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart11.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart11.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart11.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart11.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart11.jest.ts:10:41)
+
+PASS src/cart10.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart10.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart10.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart10.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart10.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart10.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart10.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart10.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart10.jest.ts:10:41)
+
+PASS src/cart9.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart9.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart9.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart9.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart9.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart9.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart9.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart9.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart9.jest.ts:10:41)
+
+PASS src/cart8.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart8.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart8.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart8.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart8.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart8.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart8.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart8.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart8.jest.ts:10:41)
+
+FAIL src/cart7.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart7.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart7.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart7.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart7.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart7.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart7.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart7.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart7.jest.ts:10:41)
+
+  ● cart 7 › adds line set 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 3
+
+      1 | import { total7 } from './cart7';
+      2 | describe('cart 7', () => {
+    > 3 |   it('adds line set 1', () => { console.log('checking set 1'); expect(total7([{ qty: 1, price: 2 }], {})).toBe(2); });
+        |                                                                                                           ^
+      4 |   it('adds line set 2', () => { console.log('checking set 2'); expect(total7([{ qty: 2, price: 2 }], {})).toBe(4); });
+      5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total7([{ qty: 3, price: 2 }], {})).toBe(6); });
+      6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total7([{ qty: 4, price: 2 }], {})).toBe(8); });
+
+      at Object.<anonymous> (src/cart7.jest.ts:3:107)
+
+  ● cart 7 › adds line set 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 5
+
+      2 | describe('cart 7', () => {
+      3 |   it('adds line set 1', () => { console.log('checking set 1'); expect(total7([{ qty: 1, price: 2 }], {})).toBe(2); });
+    > 4 |   it('adds line set 2', () => { console.log('checking set 2'); expect(total7([{ qty: 2, price: 2 }], {})).toBe(4); });
+        |                                                                                                           ^
+      5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total7([{ qty: 3, price: 2 }], {})).toBe(6); });
+      6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total7([{ qty: 4, price: 2 }], {})).toBe(8); });
+      7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total7([{ qty: 5, price: 2 }], {})).toBe(10); });
+
+      at Object.<anonymous> (src/cart7.jest.ts:4:107)
+
+  ● cart 7 › adds line set 3
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 7
+
+      3 |   it('adds line set 1', () => { console.log('checking set 1'); expect(total7([{ qty: 1, price: 2 }], {})).toBe(2); });
+      4 |   it('adds line set 2', () => { console.log('checking set 2'); expect(total7([{ qty: 2, price: 2 }], {})).toBe(4); });
+    > 5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total7([{ qty: 3, price: 2 }], {})).toBe(6); });
+        |                                                                                                           ^
+      6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total7([{ qty: 4, price: 2 }], {})).toBe(8); });
+      7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total7([{ qty: 5, price: 2 }], {})).toBe(10); });
+      8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total7([{ qty: 6, price: 2 }], {})).toBe(12); });
+
+      at Object.<anonymous> (src/cart7.jest.ts:5:107)
+
+  ● cart 7 › adds line set 4
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 8
+    Received: 9
+
+      4 |   it('adds line set 2', () => { console.log('checking set 2'); expect(total7([{ qty: 2, price: 2 }], {})).toBe(4); });
+      5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total7([{ qty: 3, price: 2 }], {})).toBe(6); });
+    > 6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total7([{ qty: 4, price: 2 }], {})).toBe(8); });
+        |                                                                                                           ^
+      7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total7([{ qty: 5, price: 2 }], {})).toBe(10); });
+      8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total7([{ qty: 6, price: 2 }], {})).toBe(12); });
+      9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total7([{ qty: 7, price: 2 }], {})).toBe(14); });
+
+      at Object.<anonymous> (src/cart7.jest.ts:6:107)
+
+  ● cart 7 › adds line set 5
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 11
+
+       5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total7([{ qty: 3, price: 2 }], {})).toBe(6); });
+       6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total7([{ qty: 4, price: 2 }], {})).toBe(8); });
+    >  7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total7([{ qty: 5, price: 2 }], {})).toBe(10); });
+         |                                                                                                           ^
+       8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total7([{ qty: 6, price: 2 }], {})).toBe(12); });
+       9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total7([{ qty: 7, price: 2 }], {})).toBe(14); });
+      10 |   it('adds line set 8', () => { console.log('checking set 8'); expect(total7([{ qty: 8, price: 2 }], {})).toBe(16); });
+
+      at Object.<anonymous> (src/cart7.jest.ts:7:107)
+
+  ● cart 7 › adds line set 6
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 13
+
+       6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total7([{ qty: 4, price: 2 }], {})).toBe(8); });
+       7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total7([{ qty: 5, price: 2 }], {})).toBe(10); });
+    >  8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total7([{ qty: 6, price: 2 }], {})).toBe(12); });
+         |                                                                                                           ^
+       9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total7([{ qty: 7, price: 2 }], {})).toBe(14); });
+      10 |   it('adds line set 8', () => { console.log('checking set 8'); expect(total7([{ qty: 8, price: 2 }], {})).toBe(16); });
+      11 | });
+
+      at Object.<anonymous> (src/cart7.jest.ts:8:107)
+
+  ● cart 7 › adds line set 7
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 14
+    Received: 15
+
+       7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total7([{ qty: 5, price: 2 }], {})).toBe(10); });
+       8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total7([{ qty: 6, price: 2 }], {})).toBe(12); });
+    >  9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total7([{ qty: 7, price: 2 }], {})).toBe(14); });
+         |                                                                                                           ^
+      10 |   it('adds line set 8', () => { console.log('checking set 8'); expect(total7([{ qty: 8, price: 2 }], {})).toBe(16); });
+      11 | });
+      12 |
+
+      at Object.<anonymous> (src/cart7.jest.ts:9:107)
+
+  ● cart 7 › adds line set 8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 16
+    Received: 17
+
+       8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total7([{ qty: 6, price: 2 }], {})).toBe(12); });
+       9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total7([{ qty: 7, price: 2 }], {})).toBe(14); });
+    > 10 |   it('adds line set 8', () => { console.log('checking set 8'); expect(total7([{ qty: 8, price: 2 }], {})).toBe(16); });
+         |                                                                                                           ^
+      11 | });
+      12 |
+
+      at Object.<anonymous> (src/cart7.jest.ts:10:107)
+
+PASS src/cart6.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart6.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart6.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart6.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart6.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart6.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart6.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart6.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart6.jest.ts:10:41)
+
+PASS src/cart5.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart5.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart5.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart5.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart5.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart5.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart5.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart5.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart5.jest.ts:10:41)
+
+PASS src/cart4.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart4.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart4.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart4.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart4.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart4.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart4.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart4.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart4.jest.ts:10:41)
+
+FAIL src/cart3.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart3.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart3.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart3.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart3.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart3.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart3.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart3.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart3.jest.ts:10:41)
+
+  ● cart 3 › adds line set 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 3
+
+      1 | import { total3 } from './cart3';
+      2 | describe('cart 3', () => {
+    > 3 |   it('adds line set 1', () => { console.log('checking set 1'); expect(total3([{ qty: 1, price: 2 }], {})).toBe(2); });
+        |                                                                                                           ^
+      4 |   it('adds line set 2', () => { console.log('checking set 2'); expect(total3([{ qty: 2, price: 2 }], {})).toBe(4); });
+      5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total3([{ qty: 3, price: 2 }], {})).toBe(6); });
+      6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total3([{ qty: 4, price: 2 }], {})).toBe(8); });
+
+      at Object.<anonymous> (src/cart3.jest.ts:3:107)
+
+  ● cart 3 › adds line set 2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 5
+
+      2 | describe('cart 3', () => {
+      3 |   it('adds line set 1', () => { console.log('checking set 1'); expect(total3([{ qty: 1, price: 2 }], {})).toBe(2); });
+    > 4 |   it('adds line set 2', () => { console.log('checking set 2'); expect(total3([{ qty: 2, price: 2 }], {})).toBe(4); });
+        |                                                                                                           ^
+      5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total3([{ qty: 3, price: 2 }], {})).toBe(6); });
+      6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total3([{ qty: 4, price: 2 }], {})).toBe(8); });
+      7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total3([{ qty: 5, price: 2 }], {})).toBe(10); });
+
+      at Object.<anonymous> (src/cart3.jest.ts:4:107)
+
+  ● cart 3 › adds line set 3
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 7
+
+      3 |   it('adds line set 1', () => { console.log('checking set 1'); expect(total3([{ qty: 1, price: 2 }], {})).toBe(2); });
+      4 |   it('adds line set 2', () => { console.log('checking set 2'); expect(total3([{ qty: 2, price: 2 }], {})).toBe(4); });
+    > 5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total3([{ qty: 3, price: 2 }], {})).toBe(6); });
+        |                                                                                                           ^
+      6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total3([{ qty: 4, price: 2 }], {})).toBe(8); });
+      7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total3([{ qty: 5, price: 2 }], {})).toBe(10); });
+      8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total3([{ qty: 6, price: 2 }], {})).toBe(12); });
+
+      at Object.<anonymous> (src/cart3.jest.ts:5:107)
+
+  ● cart 3 › adds line set 4
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 8
+    Received: 9
+
+      4 |   it('adds line set 2', () => { console.log('checking set 2'); expect(total3([{ qty: 2, price: 2 }], {})).toBe(4); });
+      5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total3([{ qty: 3, price: 2 }], {})).toBe(6); });
+    > 6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total3([{ qty: 4, price: 2 }], {})).toBe(8); });
+        |                                                                                                           ^
+      7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total3([{ qty: 5, price: 2 }], {})).toBe(10); });
+      8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total3([{ qty: 6, price: 2 }], {})).toBe(12); });
+      9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total3([{ qty: 7, price: 2 }], {})).toBe(14); });
+
+      at Object.<anonymous> (src/cart3.jest.ts:6:107)
+
+  ● cart 3 › adds line set 5
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 11
+
+       5 |   it('adds line set 3', () => { console.log('checking set 3'); expect(total3([{ qty: 3, price: 2 }], {})).toBe(6); });
+       6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total3([{ qty: 4, price: 2 }], {})).toBe(8); });
+    >  7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total3([{ qty: 5, price: 2 }], {})).toBe(10); });
+         |                                                                                                           ^
+       8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total3([{ qty: 6, price: 2 }], {})).toBe(12); });
+       9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total3([{ qty: 7, price: 2 }], {})).toBe(14); });
+      10 |   it('adds line set 8', () => { console.log('checking set 8'); expect(total3([{ qty: 8, price: 2 }], {})).toBe(16); });
+
+      at Object.<anonymous> (src/cart3.jest.ts:7:107)
+
+  ● cart 3 › adds line set 6
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 13
+
+       6 |   it('adds line set 4', () => { console.log('checking set 4'); expect(total3([{ qty: 4, price: 2 }], {})).toBe(8); });
+       7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total3([{ qty: 5, price: 2 }], {})).toBe(10); });
+    >  8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total3([{ qty: 6, price: 2 }], {})).toBe(12); });
+         |                                                                                                           ^
+       9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total3([{ qty: 7, price: 2 }], {})).toBe(14); });
+      10 |   it('adds line set 8', () => { console.log('checking set 8'); expect(total3([{ qty: 8, price: 2 }], {})).toBe(16); });
+      11 | });
+
+      at Object.<anonymous> (src/cart3.jest.ts:8:107)
+
+  ● cart 3 › adds line set 7
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 14
+    Received: 15
+
+       7 |   it('adds line set 5', () => { console.log('checking set 5'); expect(total3([{ qty: 5, price: 2 }], {})).toBe(10); });
+       8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total3([{ qty: 6, price: 2 }], {})).toBe(12); });
+    >  9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total3([{ qty: 7, price: 2 }], {})).toBe(14); });
+         |                                                                                                           ^
+      10 |   it('adds line set 8', () => { console.log('checking set 8'); expect(total3([{ qty: 8, price: 2 }], {})).toBe(16); });
+      11 | });
+      12 |
+
+      at Object.<anonymous> (src/cart3.jest.ts:9:107)
+
+  ● cart 3 › adds line set 8
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 16
+    Received: 17
+
+       8 |   it('adds line set 6', () => { console.log('checking set 6'); expect(total3([{ qty: 6, price: 2 }], {})).toBe(12); });
+       9 |   it('adds line set 7', () => { console.log('checking set 7'); expect(total3([{ qty: 7, price: 2 }], {})).toBe(14); });
+    > 10 |   it('adds line set 8', () => { console.log('checking set 8'); expect(total3([{ qty: 8, price: 2 }], {})).toBe(16); });
+         |                                                                                                           ^
+      11 | });
+      12 |
+
+      at Object.<anonymous> (src/cart3.jest.ts:10:107)
+
+PASS src/cart2.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart2.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart2.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart2.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart2.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart2.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart2.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart2.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart2.jest.ts:10:41)
+
+PASS src/cart1.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart1.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart1.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart1.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart1.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart1.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart1.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart1.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart1.jest.ts:10:41)
+
+PASS src/cart0.jest.ts
+  ● Console
+
+    console.log
+      checking set 1
+
+      at Object.<anonymous> (src/cart0.jest.ts:3:41)
+
+    console.log
+      checking set 2
+
+      at Object.<anonymous> (src/cart0.jest.ts:4:41)
+
+    console.log
+      checking set 3
+
+      at Object.<anonymous> (src/cart0.jest.ts:5:41)
+
+    console.log
+      checking set 4
+
+      at Object.<anonymous> (src/cart0.jest.ts:6:41)
+
+    console.log
+      checking set 5
+
+      at Object.<anonymous> (src/cart0.jest.ts:7:41)
+
+    console.log
+      checking set 6
+
+      at Object.<anonymous> (src/cart0.jest.ts:8:41)
+
+    console.log
+      checking set 7
+
+      at Object.<anonymous> (src/cart0.jest.ts:9:41)
+
+    console.log
+      checking set 8
+
+      at Object.<anonymous> (src/cart0.jest.ts:10:41)
+
+
+Test Suites: 2 failed, 10 passed, 12 total
+Tests:       16 failed, 80 passed, 96 total
+Snapshots:   0 total
+Time:        3.628 s
+Ran all test suites.

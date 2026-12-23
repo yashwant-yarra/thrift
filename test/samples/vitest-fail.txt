@@ -1,0 +1,651 @@
+
+> web@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /work/web
+
+stdout | src/cart10.test.ts > cart 10 > adds line set 1
+checking set 1
+
+stdout | src/cart10.test.ts > cart 10 > adds line set 2
+checking set 2
+
+stdout | src/cart10.test.ts > cart 10 > adds line set 3
+checking set 3
+
+stdout | src/cart10.test.ts > cart 10 > adds line set 4
+checking set 4
+
+stdout | src/cart10.test.ts > cart 10 > adds line set 5
+checking set 5
+
+stdout | src/cart10.test.ts > cart 10 > adds line set 6
+checking set 6
+
+stdout | src/cart10.test.ts > cart 10 > adds line set 7
+checking set 7
+
+ ✓ src/cart10.test.ts (8 tests) 4ms
+stdout | src/cart10.test.ts > cart 10 > adds line set 8
+checking set 8
+
+stdout | src/cart11.test.ts > cart 11 > adds line set 1
+checking set 1
+
+stdout | src/cart11.test.ts > cart 11 > adds line set 2
+checking set 2
+
+stdout | src/cart11.test.ts > cart 11 > adds line set 3
+checking set 3
+
+stdout | src/cart11.test.ts > cart 11 > adds line set 4
+checking set 4
+
+stdout | src/cart11.test.ts > cart 11 > adds line set 5
+checking set 5
+
+stdout | src/cart11.test.ts > cart 11 > adds line set 6
+checking set 6
+
+stdout | src/cart11.test.ts > cart 11 > adds line set 7
+checking set 7
+
+ ✓ src/cart11.test.ts (8 tests) 4ms
+stdout | src/cart11.test.ts > cart 11 > adds line set 8
+checking set 8
+
+stdout | src/cart0.test.ts > cart 0 > adds line set 1
+checking set 1
+
+stdout | src/cart0.test.ts > cart 0 > adds line set 2
+checking set 2
+
+stdout | src/cart0.test.ts > cart 0 > adds line set 3
+checking set 3
+
+stdout | src/cart0.test.ts > cart 0 > adds line set 4
+checking set 4
+
+stdout | src/cart0.test.ts > cart 0 > adds line set 5
+checking set 5
+
+stdout | src/cart0.test.ts > cart 0 > adds line set 6
+checking set 6
+
+stdout | src/cart0.test.ts > cart 0 > adds line set 7
+checking set 7
+
+stdout | src/cart0.test.ts > cart 0 > adds line set 8
+checking set 8
+
+ ✓ src/cart0.test.ts (8 tests) 4ms
+stdout | src/cart1.test.ts > cart 1 > adds line set 1
+checking set 1
+
+stdout | src/cart1.test.ts > cart 1 > adds line set 2
+checking set 2
+
+stdout | src/cart1.test.ts > cart 1 > adds line set 3
+checking set 3
+
+stdout | src/cart1.test.ts > cart 1 > adds line set 4
+checking set 4
+
+stdout | src/cart1.test.ts > cart 1 > adds line set 5
+checking set 5
+
+stdout | src/cart1.test.ts > cart 1 > adds line set 6
+checking set 6
+
+stdout | src/cart1.test.ts > cart 1 > adds line set 7
+checking set 7
+
+stdout | src/cart1.test.ts > cart 1 > adds line set 8
+checking set 8
+
+ ✓ src/cart1.test.ts (8 tests) 5ms
+stdout | src/cart2.test.ts > cart 2 > adds line set 1
+checking set 1
+
+stdout | src/cart2.test.ts > cart 2 > adds line set 2
+checking set 2
+
+stdout | src/cart2.test.ts > cart 2 > adds line set 3
+checking set 3
+
+stdout | src/cart2.test.ts > cart 2 > adds line set 4
+checking set 4
+
+stdout | src/cart2.test.ts > cart 2 > adds line set 5
+checking set 5
+
+stdout | src/cart2.test.ts > cart 2 > adds line set 6
+checking set 6
+
+stdout | src/cart2.test.ts > cart 2 > adds line set 7
+checking set 7
+
+stdout | src/cart2.test.ts > cart 2 > adds line set 8
+checking set 8
+
+ ✓ src/cart2.test.ts (8 tests) 6ms
+stdout | src/cart3.test.ts > cart 3 > adds line set 1
+checking set 1
+
+stdout | src/cart3.test.ts > cart 3 > adds line set 2
+checking set 2
+
+stdout | src/cart3.test.ts > cart 3 > adds line set 3
+checking set 3
+
+stdout | src/cart3.test.ts > cart 3 > adds line set 4
+checking set 4
+
+stdout | src/cart3.test.ts > cart 3 > adds line set 5
+checking set 5
+
+stdout | src/cart3.test.ts > cart 3 > adds line set 6
+checking set 6
+
+stdout | src/cart3.test.ts > cart 3 > adds line set 7
+checking set 7
+
+stdout | src/cart3.test.ts > cart 3 > adds line set 8
+checking set 8
+
+ ❯ src/cart3.test.ts (8 tests | 8 failed) 13ms
+   × cart 3 > adds line set 1 8ms
+     → expected 3 to be 2 // Object.is equality
+   × cart 3 > adds line set 2 1ms
+     → expected 5 to be 4 // Object.is equality
+   × cart 3 > adds line set 3 1ms
+     → expected 7 to be 6 // Object.is equality
+   × cart 3 > adds line set 4 1ms
+     → expected 9 to be 8 // Object.is equality
+   × cart 3 > adds line set 5 1ms
+     → expected 11 to be 10 // Object.is equality
+   × cart 3 > adds line set 6 1ms
+     → expected 13 to be 12 // Object.is equality
+   × cart 3 > adds line set 7 0ms
+     → expected 15 to be 14 // Object.is equality
+   × cart 3 > adds line set 8 0ms
+     → expected 17 to be 16 // Object.is equality
+stdout | src/cart4.test.ts > cart 4 > adds line set 1
+checking set 1
+
+stdout | src/cart4.test.ts > cart 4 > adds line set 2
+checking set 2
+
+stdout | src/cart4.test.ts > cart 4 > adds line set 3
+checking set 3
+
+stdout | src/cart4.test.ts > cart 4 > adds line set 4
+checking set 4
+
+stdout | src/cart4.test.ts > cart 4 > adds line set 5
+checking set 5
+
+stdout | src/cart4.test.ts > cart 4 > adds line set 6
+checking set 6
+
+stdout | src/cart4.test.ts > cart 4 > adds line set 7
+checking set 7
+
+stdout | src/cart4.test.ts > cart 4 > adds line set 8
+checking set 8
+
+ ✓ src/cart4.test.ts (8 tests) 4ms
+stdout | src/cart5.test.ts > cart 5 > adds line set 1
+checking set 1
+
+stdout | src/cart5.test.ts > cart 5 > adds line set 2
+checking set 2
+
+stdout | src/cart5.test.ts > cart 5 > adds line set 3
+checking set 3
+
+stdout | src/cart5.test.ts > cart 5 > adds line set 4
+checking set 4
+
+stdout | src/cart5.test.ts > cart 5 > adds line set 5
+checking set 5
+
+stdout | src/cart5.test.ts > cart 5 > adds line set 6
+checking set 6
+
+stdout | src/cart5.test.ts > cart 5 > adds line set 7
+checking set 7
+
+stdout | src/cart5.test.ts > cart 5 > adds line set 8
+checking set 8
+
+ ✓ src/cart5.test.ts (8 tests) 4ms
+stdout | src/cart6.test.ts > cart 6 > adds line set 1
+checking set 1
+
+stdout | src/cart6.test.ts > cart 6 > adds line set 2
+checking set 2
+
+stdout | src/cart6.test.ts > cart 6 > adds line set 3
+checking set 3
+
+stdout | src/cart6.test.ts > cart 6 > adds line set 4
+checking set 4
+
+stdout | src/cart6.test.ts > cart 6 > adds line set 5
+checking set 5
+
+stdout | src/cart6.test.ts > cart 6 > adds line set 6
+checking set 6
+
+stdout | src/cart6.test.ts > cart 6 > adds line set 7
+checking set 7
+
+stdout | src/cart6.test.ts > cart 6 > adds line set 8
+checking set 8
+
+ ✓ src/cart6.test.ts (8 tests) 4ms
+stdout | src/cart7.test.ts > cart 7 > adds line set 1
+checking set 1
+
+stdout | src/cart7.test.ts > cart 7 > adds line set 2
+checking set 2
+
+stdout | src/cart7.test.ts > cart 7 > adds line set 3
+checking set 3
+
+stdout | src/cart7.test.ts > cart 7 > adds line set 4
+checking set 4
+
+stdout | src/cart7.test.ts > cart 7 > adds line set 5
+checking set 5
+
+stdout | src/cart7.test.ts > cart 7 > adds line set 6
+checking set 6
+
+stdout | src/cart7.test.ts > cart 7 > adds line set 7
+checking set 7
+
+stdout | src/cart7.test.ts > cart 7 > adds line set 8
+checking set 8
+
+ ❯ src/cart7.test.ts (8 tests | 8 failed) 11ms
+   × cart 7 > adds line set 1 7ms
+     → expected 3 to be 2 // Object.is equality
+   × cart 7 > adds line set 2 1ms
+     → expected 5 to be 4 // Object.is equality
+   × cart 7 > adds line set 3 1ms
+     → expected 7 to be 6 // Object.is equality
+   × cart 7 > adds line set 4 1ms
+     → expected 9 to be 8 // Object.is equality
+   × cart 7 > adds line set 5 1ms
+     → expected 11 to be 10 // Object.is equality
+   × cart 7 > adds line set 6 0ms
+     → expected 13 to be 12 // Object.is equality
+   × cart 7 > adds line set 7 0ms
+     → expected 15 to be 14 // Object.is equality
+   × cart 7 > adds line set 8 0ms
+     → expected 17 to be 16 // Object.is equality
+stdout | src/cart8.test.ts > cart 8 > adds line set 1
+checking set 1
+
+stdout | src/cart8.test.ts > cart 8 > adds line set 2
+checking set 2
+
+stdout | src/cart8.test.ts > cart 8 > adds line set 3
+checking set 3
+
+stdout | src/cart8.test.ts > cart 8 > adds line set 4
+checking set 4
+
+stdout | src/cart8.test.ts > cart 8 > adds line set 5
+checking set 5
+
+stdout | src/cart8.test.ts > cart 8 > adds line set 6
+checking set 6
+
+stdout | src/cart8.test.ts > cart 8 > adds line set 7
+checking set 7
+
+stdout | src/cart8.test.ts > cart 8 > adds line set 8
+checking set 8
+
+ ✓ src/cart8.test.ts (8 tests) 5ms
+stdout | src/cart9.test.ts > cart 9 > adds line set 1
+checking set 1
+
+stdout | src/cart9.test.ts > cart 9 > adds line set 2
+checking set 2
+
+stdout | src/cart9.test.ts > cart 9 > adds line set 3
+checking set 3
+
+stdout | src/cart9.test.ts > cart 9 > adds line set 4
+checking set 4
+
+stdout | src/cart9.test.ts > cart 9 > adds line set 5
+checking set 5
+
+stdout | src/cart9.test.ts > cart 9 > adds line set 6
+checking set 6
+
+stdout | src/cart9.test.ts > cart 9 > adds line set 7
+checking set 7
+
+stdout | src/cart9.test.ts > cart 9 > adds line set 8
+checking set 8
+
+ ✓ src/cart9.test.ts (8 tests) 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/cart3.test.ts > cart 3 > adds line set 1
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ src/cart3.test.ts:4:107
+      2| import { total3 } from './cart3';
+      3| describe('cart 3', () => {
+      4|   it('adds line set 1', () => { console.log('checking set 1'); expect(…
+       |                                                                                                           ^
+      5|   it('adds line set 2', () => { console.log('checking set 2'); expect(…
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  src/cart3.test.ts > cart 3 > adds line set 2
+AssertionError: expected 5 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 5
+
+ ❯ src/cart3.test.ts:5:107
+      3| describe('cart 3', () => {
+      4|   it('adds line set 1', () => { console.log('checking set 1'); expect(…
+      5|   it('adds line set 2', () => { console.log('checking set 2'); expect(…
+       |                                                                                                           ^
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  src/cart3.test.ts > cart 3 > adds line set 3
+AssertionError: expected 7 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 7
+
+ ❯ src/cart3.test.ts:6:107
+      4|   it('adds line set 1', () => { console.log('checking set 1'); expect(…
+      5|   it('adds line set 2', () => { console.log('checking set 2'); expect(…
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+       |                                                                                                           ^
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  src/cart3.test.ts > cart 3 > adds line set 4
+AssertionError: expected 9 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 9
+
+ ❯ src/cart3.test.ts:7:107
+      5|   it('adds line set 2', () => { console.log('checking set 2'); expect(…
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+       |                                                                                                           ^
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  src/cart3.test.ts > cart 3 > adds line set 5
+AssertionError: expected 11 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 11
+
+ ❯ src/cart3.test.ts:8:107
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+       |                                                                                                           ^
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+     10|   it('adds line set 7', () => { console.log('checking set 7'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  src/cart3.test.ts > cart 3 > adds line set 6
+AssertionError: expected 13 to be 12 // Object.is equality
+
+- Expected
++ Received
+
+- 12
++ 13
+
+ ❯ src/cart3.test.ts:9:107
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+       |                                                                                                           ^
+     10|   it('adds line set 7', () => { console.log('checking set 7'); expect(…
+     11|   it('adds line set 8', () => { console.log('checking set 8'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  src/cart3.test.ts > cart 3 > adds line set 7
+AssertionError: expected 15 to be 14 // Object.is equality
+
+- Expected
++ Received
+
+- 14
++ 15
+
+ ❯ src/cart3.test.ts:10:107
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+     10|   it('adds line set 7', () => { console.log('checking set 7'); expect(…
+       |                                                                                                           ^
+     11|   it('adds line set 8', () => { console.log('checking set 8'); expect(…
+     12| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  src/cart3.test.ts > cart 3 > adds line set 8
+AssertionError: expected 17 to be 16 // Object.is equality
+
+- Expected
++ Received
+
+- 16
++ 17
+
+ ❯ src/cart3.test.ts:11:107
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+     10|   it('adds line set 7', () => { console.log('checking set 7'); expect(…
+     11|   it('adds line set 8', () => { console.log('checking set 8'); expect(…
+       |                                                                                                           ^
+     12| });
+     13| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  src/cart7.test.ts > cart 7 > adds line set 1
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ src/cart7.test.ts:4:107
+      2| import { total7 } from './cart7';
+      3| describe('cart 7', () => {
+      4|   it('adds line set 1', () => { console.log('checking set 1'); expect(…
+       |                                                                                                           ^
+      5|   it('adds line set 2', () => { console.log('checking set 2'); expect(…
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  src/cart7.test.ts > cart 7 > adds line set 2
+AssertionError: expected 5 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 5
+
+ ❯ src/cart7.test.ts:5:107
+      3| describe('cart 7', () => {
+      4|   it('adds line set 1', () => { console.log('checking set 1'); expect(…
+      5|   it('adds line set 2', () => { console.log('checking set 2'); expect(…
+       |                                                                                                           ^
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  src/cart7.test.ts > cart 7 > adds line set 3
+AssertionError: expected 7 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 7
+
+ ❯ src/cart7.test.ts:6:107
+      4|   it('adds line set 1', () => { console.log('checking set 1'); expect(…
+      5|   it('adds line set 2', () => { console.log('checking set 2'); expect(…
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+       |                                                                                                           ^
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  src/cart7.test.ts > cart 7 > adds line set 4
+AssertionError: expected 9 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 9
+
+ ❯ src/cart7.test.ts:7:107
+      5|   it('adds line set 2', () => { console.log('checking set 2'); expect(…
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+       |                                                                                                           ^
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  src/cart7.test.ts > cart 7 > adds line set 5
+AssertionError: expected 11 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 11
+
+ ❯ src/cart7.test.ts:8:107
+      6|   it('adds line set 3', () => { console.log('checking set 3'); expect(…
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+       |                                                                                                           ^
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+     10|   it('adds line set 7', () => { console.log('checking set 7'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  src/cart7.test.ts > cart 7 > adds line set 6
+AssertionError: expected 13 to be 12 // Object.is equality
+
+- Expected
++ Received
+
+- 12
++ 13
+
+ ❯ src/cart7.test.ts:9:107
+      7|   it('adds line set 4', () => { console.log('checking set 4'); expect(…
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+       |                                                                                                           ^
+     10|   it('adds line set 7', () => { console.log('checking set 7'); expect(…
+     11|   it('adds line set 8', () => { console.log('checking set 8'); expect(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  src/cart7.test.ts > cart 7 > adds line set 7
+AssertionError: expected 15 to be 14 // Object.is equality
+
+- Expected
++ Received
+
+- 14
++ 15
+
+ ❯ src/cart7.test.ts:10:107
+      8|   it('adds line set 5', () => { console.log('checking set 5'); expect(…
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+     10|   it('adds line set 7', () => { console.log('checking set 7'); expect(…
+       |                                                                                                           ^
+     11|   it('adds line set 8', () => { console.log('checking set 8'); expect(…
+     12| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  src/cart7.test.ts > cart 7 > adds line set 8
+AssertionError: expected 17 to be 16 // Object.is equality
+
+- Expected
++ Received
+
+- 16
++ 17
+
+ ❯ src/cart7.test.ts:11:107
+      9|   it('adds line set 6', () => { console.log('checking set 6'); expect(…
+     10|   it('adds line set 7', () => { console.log('checking set 7'); expect(…
+     11|   it('adds line set 8', () => { console.log('checking set 8'); expect(…
+       |                                                                                                           ^
+     12| });
+     13| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+ Test Files  2 failed | 10 passed (12)
+      Tests  16 failed | 80 passed (96)
+   Start at  15:34:25
+   Duration  2.36s (transform 179ms, setup 0ms, collect 259ms, tests 66ms, environment 2ms, prepare 567ms)
+

@@ -1,0 +1,124 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'thrift-test-'));
+process.env.THRIFT_HOME = HOME;
+const { claude, codex, antigravity, wrapCommand, show, run, sessionLoad } = await import('../lib/hooks.mjs');
+const { statusLine, pace, report } = await import('../lib/status.mjs');
+const { DEFAULT_CONFIG: cfg } = await import('../lib/store.mjs');
+const mvn = fs.readFileSync(new URL('./samples/mvn-test-fail.txt', import.meta.url), 'utf8');
+const out = (r) => r?.hookSpecificOutput;
+
+test('claude: plain builds are wrapped, with Windows paths turned into forward slashes', () => {
+  const w = wrapCommand('mvn test 2>&1', 'default', 'C:\\Users\\Yash W\\.thrift\\raw\\a.log');
+  assert.match(w, /^mvn test > "C:\/Users\/Yash W\/\.thrift\/raw\/a\.log" 2>&1 && node ".*thrift\.mjs" show "C:\/.*a\.log" ok \|\| node ".*thrift\.mjs" show "C:\/.*a\.log" fail$/);
+});
+test('claude: anything not plainly a build is left alone', () => {
+  for (const c of ['git status', 'mvn test | tail', 'mvn test; echo hi', 'npm test > a.txt', 'npm test &', 'npm test $(cat x)', 'echo `npm test`', 'cd web && npm test', 'npm ls', 'npm run build\nrm -rf x', 'rtk npm test', ''])
+    assert.equal(wrapCommand(c, 'default', '/r/a.log'), null, c);
+  assert.ok(wrapCommand('cd web && npm test', 'bypassPermissions', '/r/a.log'));
+  assert.equal(claude({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: 'npm test', run_in_background: true } }, cfg), null);
+});
+test('claude: the rest of the tool input is passed through unchanged', () => {
+  const r = out(claude({ hook_event_name: 'PreToolUse', tool_name: 'Bash', permission_mode: 'default', tool_input: { command: 'npm test', description: 'd', timeout: 9 } }, cfg));
+  assert.equal(r.updatedInput.timeout, 9);
+  assert.equal(r.permissionDecision, undefined, 'must not approve the command on the user\'s behalf');
+});
+test('show: short output is printed whole and its file removed; missing file is explained', () => {
+  const f = path.join(HOME, 'short.log');
+  fs.writeFileSync(f, 'BUILD SUCCESS\n');
+  assert.equal(show(f, true, cfg), 'BUILD SUCCESS');
+  assert.ok(!fs.existsSync(f));
+  assert.match(show(f, false, cfg), /failed before/);
+});
+test('show: failed output is trimmed and points at the full file, which stays', () => {
+  const f = path.join(HOME, 'raw', 'x.log');
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, mvn);
+  const t = show(f, false, cfg);
+  assert.ok(t.includes('BUILD FAILURE') && t.includes(f.replace(/\\/g, '/')));
+  assert.equal(fs.readFileSync(f, 'utf8'), mvn);
+});
+test('claude: successful output is replaced in the shape Claude Code expects', () => {
+  const r = out(claude({ hook_event_name: 'PostToolUse', tool_name: 'Bash', tool_input: { command: 'cd a && mvn test' }, tool_response: { stdout: mvn, stderr: '', interrupted: false, isImage: false } }, cfg));
+  assert.ok(r.updatedToolOutput.stdout.length < 6200);
+  assert.deepEqual(Object.keys(r.updatedToolOutput), ['stdout', 'stderr', 'interrupted', 'isImage']);
+});
+test('claude: output it has already replaced with a preview is left alone', () => {
+  assert.equal(claude({ hook_event_name: 'PostToolUse', tool_name: 'Bash', tool_input: { command: 'npm test' }, tool_response: { stdout: mvn, stderr: '', persistedOutputPath: '/x' } }, cfg), null);
+});
+test('claude: whole-file reads of lockfiles and big data are refused, slices and source files are not', () => {
+  const big = (n) => { const f = path.join(HOME, n); fs.writeFileSync(f, 'x'.repeat(90000)); return f; };
+  const read = (file_path, extra = {}) => out(claude({ hook_event_name: 'PreToolUse', tool_name: 'Read', cwd: HOME, tool_input: { file_path, ...extra } }, cfg))?.permissionDecision;
+  assert.equal(read(big('package-lock.json')), 'deny');
+  assert.equal(read(big('server.log')), 'deny');
+  assert.equal(read(big('server.log'), { offset: 1, limit: 50 }), undefined);
+  assert.equal(read(big('OrderService.java')), undefined);
+  fs.writeFileSync(path.join(HOME, 'data.json'), '{}');
+  assert.equal(read(path.join(HOME, 'data.json')), undefined);
+  assert.equal(read('/nope/yarn.lock'), undefined);
+});
+
+// ---- stale sessions ----
+const transcript = (rows) => { const f = path.join(HOME, 't.jsonl'); fs.writeFileSync(f, rows.map((r) => JSON.stringify(r)).join('\n') + '\n'); return f; };
+const turn = (minsAgo, tokens, extra = {}) => ({ type: 'assistant', entrypoint: 'cli', timestamp: new Date(Date.now() - minsAgo * 60000).toISOString(), message: { usage: { input_tokens: 5, cache_read_input_tokens: tokens } }, ...extra });
+const send = (file, session_id, prompt = 'carry on') => claude({ hook_event_name: 'UserPromptSubmit', transcript_path: file, session_id, prompt }, cfg, {});
+test('stale: a big idle session is paused once, then let through', () => {
+  const f = transcript([turn(130, 142000)]);
+  assert.equal(send(f, 's1').decision, 'block');
+  assert.equal(send(f, 's1'), null);
+});
+test('stale: small, recent, headless, compacted and slash-command cases are never paused', () => {
+  assert.equal(send(transcript([turn(130, 9000)]), 's2'), null);
+  assert.equal(send(transcript([turn(20, 142000)]), 's3'), null);
+  assert.equal(send(transcript([turn(130, 142000, { entrypoint: 'sdk-cli' })]), 's4'), null);
+  assert.equal(send(transcript([turn(130, 142000), { type: 'system', subtype: 'compact_boundary' }]), 's5'), null);
+  assert.equal(send(transcript([turn(130, 142000)]), 's6', '/clear'), null);
+  assert.equal(send('/nope.jsonl', 's7'), null);
+  assert.equal(sessionLoad(transcript([turn(1, 50), turn(1, 90000, { isSidechain: true })])).tokens, 55);
+});
+
+// ---- Codex and Antigravity ----
+const cx = (command, win = false) => out(codex({ hook_event_name: 'PreToolUse', cwd: HOME, tool_input: { command } }, cfg, win));
+test('codex: builds go through the runner, keeping env and cd in front', () => {
+  assert.match(cx('mvn -q test').updatedInput.command, /^node ".*thrift\.mjs" run mvn -q test$/);
+  assert.match(cx('cd web && CI=1 npm test').updatedInput.command, /^cd web && CI=1 node ".*thrift\.mjs" run npm test$/);
+  assert.equal(cx('git diff'), undefined);
+  assert.equal(cx("npm test -- 'a b'", true), undefined);
+});
+test('codex: printing a lockfile is refused', () => assert.equal(cx('cat package-lock.json').permissionDecision, 'deny'));
+test('run: keeps the exit code, trims long output, prints short output as is', async () => {
+  const go = async (js) => { let t = ''; const code = await run([process.execPath, '-e', js], cfg, (s) => { t += s; }); return { code, t }; };
+  assert.deepEqual(await go('console.log("hi");process.exit(7)'), { code: 7, t: 'hi\n' });
+  const r = await go('for(let i=0;i<900;i++)console.log("line "+i);console.error("src/a.ts:3:1 error boom");process.exit(2)');
+  assert.equal(r.code, 2);
+  assert.ok(r.t.includes('error boom') && r.t.includes('[thrift]') && r.t.length < 600);
+  let t = '';
+  assert.equal(await run(['no-such-tool-xyz'], cfg, (s) => { t += s; }), 127);
+  assert.match(t, /command not found/);
+});
+test('antigravity: long results are replaced, short ones pass', () => {
+  const r = (result) => antigravity({ toolCall: { name: 'run_command', args: { CommandLine: 'mvn test', Cwd: '/w' } }, result }, cfg);
+  assert.ok(r(mvn).overwriteResult.includes('BUILD FAILURE'));
+  assert.deepEqual(r('ok'), {});
+});
+
+// ---- status line ----
+test('pace: 60% used at 3 of 7 days is 1.4; silent early in the week', () => {
+  const now = 1_800_000_000;
+  assert.equal(pace(60, now + 4 * 86400, now).toFixed(1), '1.4');
+  assert.equal(pace(3, now + 6.9 * 86400, now), null);
+});
+test('status line shows both limits and logs only changes', () => {
+  const now = new Date();
+  const s = { model: { id: 'm' }, cwd: '/w/app', context_window: { total_input_tokens: 210000 }, rate_limits: { five_hour: { used_percentage: 62, resets_at: now / 1000 + 3600 }, seven_day: { used_percentage: 60, resets_at: now / 1000 + 4 * 86400 } } };
+  const line = statusLine(s, now).replace(/\x1b\[\d+m/g, '');
+  assert.match(line, /5h 62% resets \d\d:\d\d {2}\| {2}week 60% pace 1\.4 resets \w{3} {2}\| {2}context 210k \/clear or \/compact/);
+  statusLine(s, now);
+  assert.equal(fs.readFileSync(path.join(HOME, 'limits.csv'), 'utf8').trim().split('\n').length, 2);
+  assert.match(statusLine({}, now), /limits appear/);
+  assert.match(report(7), /Kept out of context: [\d,]+ of [\d,]+ characters[\s\S]*5-hour {2}62% {3}week {2}60%/);
+});
