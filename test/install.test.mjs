@@ -69,7 +69,8 @@ test('the installed copy runs on its own, and a hook given nonsense stays silent
 
 test('codex: temporary fallback logs expire and purge only removes Thrift outputs', () => {
   const p = profile({});
-  const tmp = path.join(p.home, 'thrift');
+  const tmp = path.join(p.home, process.getuid ? `thrift-${process.getuid()}` : 'thrift');
+  const older = path.join(p.home, 'thrift', '20200101-000000-abc123.log'); // where earlier versions put them
   const blocker = path.join(p.home, '.thrift');
   fs.writeFileSync(blocker, 'block writes to the normal log directory');
   fs.writeFileSync(path.join(p.home, 'noisy.cjs'), 'console.log("PASS sample\\n".repeat(500))');
@@ -81,11 +82,17 @@ test('codex: temporary fallback logs expire and purge only removes Thrift output
   fs.writeFileSync(unrelated, 'keep');
   fs.utimesSync(old, 1, 1);
   fs.utimesSync(unrelated, 1, 1);
+  fs.mkdirSync(path.dirname(older), { recursive: true });
+  fs.writeFileSync(older, 'expired');
+  fs.utimesSync(older, 1, 1);
   const second = run();
   assert.equal(second.status, 0, second.stderr);
   assert.ok(!fs.existsSync(old));
+  assert.ok(!fs.existsSync(older));
+  fs.writeFileSync(path.join(path.dirname(older), 'savings.csv'), 'time,tool,command,chars_before,chars_after\n', { flag: 'a' });
   assert.ok(fs.readdirSync(tmp).some((n) => /^\d.*\.log$/.test(n)));
   fs.unlinkSync(blocker);
   assert.equal(p.run('uninstall', '--purge').status, 0);
   assert.deepEqual(fs.readdirSync(tmp), ['other.log']);
+  assert.ok(!fs.existsSync(path.join(path.dirname(older), 'savings.csv')));
 });

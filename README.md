@@ -58,7 +58,7 @@ These are savings on individual outputs. Your overall saving depends on how much
 
 Each file is backed up to `~/.thrift/backup` first. Your own permission rules still decide which commands may run in Claude Code.
 
-Full output can contain secrets your builds print. It stays in `~/.thrift/raw`, or in the system temp folder when Codex's sandbox allows nothing else. Thrift checks for expired logs in both places before capturing new output, including on Codex runs. The default retention is 48 hours. There is no background cleanup while Thrift is idle.
+Full output can contain secrets your builds print. It stays in `~/.thrift/raw`, or in a `thrift-<user id>` folder in the system temp folder (`thrift` on Windows) when Codex's sandbox allows nothing else. On Linux and macOS both are closed to other users, and Thrift saves nothing in a temp folder that someone else could have prepared. If you make `~/.thrift/raw` a link, restrict the folder it leads to yourself. Thrift checks for expired logs in both places before capturing new output, including on Codex runs. The default retention is 48 hours. There is no background cleanup while Thrift is idle.
 
 ## Settings
 

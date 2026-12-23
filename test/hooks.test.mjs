@@ -62,6 +62,60 @@ test('show refuses a linked file even with a valid log name', { skip: process.pl
   assert.throws(() => show(f, true, cfg));
   assert.ok(fs.lstatSync(f).isSymbolicLink());
 });
+const posix = { skip: process.platform === 'win32' && 'Windows keeps the profile and temp folder private by itself' };
+const mode = (f) => fs.statSync(f).mode & 0o777;
+test('other users cannot reach the full logs, even in a folder left open by an earlier version', posix, () => {
+  const wrap = () => claude({ hook_event_name: 'PreToolUse', tool_name: 'Bash', permission_mode: 'default', tool_input: { command: 'npm test' } }, cfg);
+  for (const prepare of [wrap, () => saveRaw('x')]) {
+    fs.mkdirSync(RAW, { recursive: true });
+    fs.chmodSync(RAW, 0o755);
+    prepare();
+    assert.equal(mode(RAW), 0o700);
+  }
+  const home = fs.mkdtempSync(path.join(HOME, 'fresh-'));
+  assert.equal(spawnSync(process.execPath, [cli, 'run', process.execPath, '-v'], { env: { ...process.env, THRIFT_HOME: home } }).status, 0);
+  assert.equal(mode(path.join(home, 'raw')), 0o700);
+});
+test('a linked raw folder keeps its own permissions, so the log itself is closed once the build ends', posix, () => {
+  const home = fs.mkdtempSync(path.join(HOME, 'linked-'));
+  const disk = fs.mkdtempSync(path.join(HOME, 'disk-'));
+  fs.chmodSync(disk, 0o755);
+  fs.symlinkSync(disk, path.join(home, 'raw'));
+  const f = path.join(home, 'raw', path.basename(newRawPath()));
+  fs.writeFileSync(f, mvn, { mode: 0o644 });
+  assert.equal(spawnSync(process.execPath, [cli, 'show', f, 'ok'], { env: { ...process.env, THRIFT_HOME: home } }).status, 0);
+  assert.deepEqual([mode(disk), mode(f)], [0o755, 0o600]);
+});
+test('a temp folder that someone else prepared is never used', posix, () => {
+  const noisy = ['run', process.execPath, '-e', 'for(let i=0;i<900;i++)console.log("line "+i)'];
+  const uid = process.getuid();
+  const attempt = (prepare, args = []) => {
+    const tmp = fs.mkdtempSync(path.join(HOME, 'tmp-'));
+    const home = path.join(tmp, 'home');
+    fs.writeFileSync(home, 'a file here means nothing can be saved in the normal place');
+    const victim = path.join(tmp, 'victim.txt');
+    fs.writeFileSync(victim, 'mine');
+    prepare(tmp, victim);
+    const r = spawnSync(process.execPath, [...args, cli, ...noisy], { encoding: 'utf8', env: { ...process.env, THRIFT_HOME: home, TMPDIR: tmp } });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(fs.readFileSync(victim, 'utf8'), 'mine');
+    return { r, tmp };
+  };
+  const trap = (dir, victim) => { fs.mkdirSync(dir, { recursive: true }); fs.symlinkSync(victim, path.join(dir, 'savings.csv')); };
+  const untouched = ({ r, tmp }, dir) => { assert.match(r.stdout, /line 899/); assert.deepEqual(fs.readdirSync(path.join(tmp, dir)), ['savings.csv']); };
+
+  const old = attempt((tmp, victim) => trap(path.join(tmp, 'thrift'), victim)); // the shared name earlier versions used
+  assert.deepEqual(fs.readdirSync(path.join(old.tmp, 'thrift')), ['savings.csv']);
+  const own = path.join(old.tmp, `thrift-${uid}`);
+  assert.equal(mode(own), 0o700);
+  assert.equal(mode(path.join(own, 'savings.csv')), 0o600);
+  assert.match(old.r.stdout, /\[thrift\] shortened/);
+
+  untouched(attempt((tmp, victim) => { trap(path.join(tmp, 'elsewhere'), victim); fs.symlinkSync(path.join(tmp, 'elsewhere'), path.join(tmp, `thrift-${uid}`)); }), 'elsewhere'); // a link
+  untouched(attempt((tmp, victim) => { trap(path.join(tmp, `thrift-${uid}`), victim); fs.chmodSync(path.join(tmp, `thrift-${uid}`), 0o777); }), `thrift-${uid}`); // open to others
+  const other = uid + 1; // pretend to be someone else, so that the folder belongs to another user
+  untouched(attempt((tmp, victim) => { trap(path.join(tmp, `thrift-${other}`), victim); fs.chmodSync(path.join(tmp, `thrift-${other}`), 0o700); }, ['--import', `data:text/javascript,process.getuid=()=>${other}`]), `thrift-${other}`);
+});
 test('show CLI: a raw folder that is a link to another disk works, and its logs still expire', () => {
   const home = fs.mkdtempSync(path.join(HOME, 'linked-'));
   const disk = fs.mkdtempSync(path.join(HOME, 'disk-'));
