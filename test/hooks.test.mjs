@@ -11,7 +11,7 @@ process.env.THRIFT_HOME = HOME;
 process.env.TMPDIR = process.env.TEMP = process.env.TMP = HOME;
 const { claude, codex, antigravity, wrapCommand, show, run, sessionLoad } = await import('../lib/hooks.mjs');
 const { statusLine, pace, report } = await import('../lib/status.mjs');
-const { DEFAULT_CONFIG: cfg, RAW, newRawPath, saveRaw } = await import('../lib/store.mjs');
+const { DEFAULT_CONFIG: cfg, RAW, newRawPath, saveRaw, sweep } = await import('../lib/store.mjs');
 const cli = fileURLToPath(new URL('../thrift.mjs', import.meta.url));
 const mvn = fs.readFileSync(new URL('./samples/mvn-test-fail.txt', import.meta.url), 'utf8');
 const out = (r) => r?.hookSpecificOutput;
@@ -24,6 +24,8 @@ test('claude: anything not plainly a build is left alone', () => {
   for (const c of ['git status', 'mvn test | tail', 'mvn test; echo hi', 'npm test > a.txt', 'npm test &', 'npm test $(cat x)', 'echo `npm test`', 'cd web && npm test', 'npm ls', 'npm run build\nrm -rf x', 'rtk npm test', ''])
     assert.equal(wrapCommand(c, 'default', '/r/a.log'), null, c);
   assert.ok(wrapCommand('cd web && npm test', 'bypassPermissions', '/r/a.log'));
+  assert.match(wrapCommand('git diff && npm test', 'bypassPermissions', '/r/a.log'), /^git diff && npm test > "\/r\/a\.log" 2>&1 && /, 'only the build is captured');
+  assert.equal(wrapCommand('npm test && git diff', 'bypassPermissions', '/r/a.log'), null);
   assert.equal(claude({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: 'npm test', run_in_background: true } }, cfg), null);
 });
 test('claude: the rest of the tool input is passed through unchanged', () => {
@@ -59,6 +61,30 @@ test('show refuses a linked file even with a valid log name', { skip: process.pl
   fs.symlinkSync(cli, f);
   assert.throws(() => show(f, true, cfg));
   assert.ok(fs.lstatSync(f).isSymbolicLink());
+});
+test('show CLI: a raw folder that is a link to another disk works, and its logs still expire', () => {
+  const home = fs.mkdtempSync(path.join(HOME, 'linked-'));
+  const disk = fs.mkdtempSync(path.join(HOME, 'disk-'));
+  fs.symlinkSync(disk, path.join(home, 'raw'), 'junction');
+  const f = path.join(home, 'raw', path.basename(newRawPath()));
+  const old = path.join(disk, path.basename(newRawPath()));
+  const env = { ...process.env, THRIFT_HOME: home };
+  fs.writeFileSync(f, 'all tests passed\n');
+  const r = spawnSync(process.execPath, [cli, 'show', f, 'ok'], { encoding: 'utf8', env });
+  assert.deepEqual([r.status, r.stdout, r.stderr], [0, 'all tests passed\n', '']);
+  fs.writeFileSync(old, 'expired');
+  fs.utimesSync(old, 1, 1);
+  assert.equal(spawnSync(process.execPath, [cli, 'run', process.execPath, '-v'], { env }).status, 0);
+  assert.equal(fs.existsSync(old), false);
+});
+test('show CLI: a fault inside thrift prints the log as it is and keeps the pass or fail status', () => {
+  const log = 'checking the set\n'.repeat(400);
+  const broken = 'data:text/javascript,String.prototype.matchAll=()=>{throw new Error("fault")}';
+  for (const [status, code] of [['ok', 0], ['fail', 1]]) {
+    const r = spawnSync(process.execPath, ['--import', broken, cli, 'show', saveRaw(log), status], { encoding: 'utf8' });
+    assert.equal(r.status, code, r.stderr);
+    assert.equal(r.stdout.trimEnd(), log.trimEnd());
+  }
 });
 test('claude: successful output is replaced in the shape Claude Code expects', () => {
   const r = out(claude({ hook_event_name: 'PostToolUse', tool_name: 'Bash', tool_input: { command: 'cd a && mvn test' }, tool_response: { stdout: mvn, stderr: '', interrupted: false, isImage: false } }, cfg));
@@ -104,12 +130,16 @@ const cx = (command, win = false) => out(codex({ hook_event_name: 'PreToolUse', 
 test('codex: builds go through the runner, keeping env and cd in front', () => {
   assert.match(cx('mvn -q test').updatedInput.command, /^node ".*thrift\.mjs" run mvn -q test$/);
   assert.match(cx('cd web && CI=1 npm test').updatedInput.command, /^cd web && CI=1 node ".*thrift\.mjs" run npm test$/);
+  assert.match(cx('git diff && npm test').updatedInput.command, /^git diff && node ".*thrift\.mjs" run npm test$/);
+  assert.match(cx('source .venv/bin/activate && pytest').updatedInput.command, /^source \.venv\/bin\/activate && node ".*thrift\.mjs" run pytest$/);
+  assert.equal(cx('npm test && git diff'), undefined);
   assert.equal(cx('git diff'), undefined);
   assert.equal(cx("npm test -- 'a b'", true), undefined);
 });
 test('codex: only whole-file reads of large generated files are refused', () => {
   fs.writeFileSync(path.join(HOME, 'package-lock.json'), 'x'.repeat(25000));
-  for (const c of ['cat package-lock.json', 'Get-Content -LiteralPath "package-lock.json" -Raw'])
+  fs.writeFileSync(path.join(HOME, 'go.sum'), 'x');
+  for (const c of ['cat package-lock.json', 'Get-Content -LiteralPath "package-lock.json" -Raw', 'cat -n package-lock.json', 'cat package.json package-lock.json', 'cat go.sum package-lock.json'])
     assert.equal(cx(c, true).permissionDecision, 'deny');
   for (const c of ['Get-Content package-lock.json -TotalCount 5', 'Get-Content -Tail 10 package-lock.json',
     'gc -First 2 package-lock.json', 'bat --line-range 1:5 package-lock.json', 'cat package-lock.json | head'])
@@ -124,6 +154,26 @@ test('codex: even short runs expire old raw logs and leave other files intact', 
   assert.equal(await run([process.execPath, '-v'], cfg, () => {}), 0);
   assert.equal(fs.existsSync(old), false);
   for (const f of [fresh, unrelated]) assert.ok(fs.existsSync(f));
+});
+test('sweep: a number in quotes counts, nonsense means the default, and a recent log is never deleted', () => {
+  const aged = (hours) => { const f = saveRaw('x'); const t = Date.now() / 1000 - hours * 3600; fs.utimesSync(f, t, t); return f; };
+  const survives = (setting, hours) => { const f = aged(hours); sweep(setting); return fs.existsSync(f); };
+  assert.deepEqual([survives('2', 3), survives('2', 1.5)], [false, true]);
+  for (const nonsense of ['soon', '', null, undefined, {}]) assert.deepEqual([survives(nonsense, 49), survives(nonsense, 47)], [false, true], String(nonsense));
+  assert.deepEqual([survives(0, 1.1), survives(0, 0.9)], [false, true]);
+  assert.equal(survives(-1, 1000), true);
+});
+test('run: a second run cannot delete the log of one still going, and a lost log does not change the exit code', async () => {
+  const start = (js, keepRawHours) => { const before = new Set(fs.readdirSync(RAW)); let t = ''; const done = run([process.execPath, '-e', js], { ...cfg, keepRawHours }, (s) => { t += s; }).then((code) => ({ code, t })); return { done, file: path.join(RAW, fs.readdirSync(RAW).find((n) => !before.has(n))) }; };
+  const first = start('console.log("first");setTimeout(Date,600)', 0);
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal((await start('0', 0).done).code, 0);
+  assert.deepEqual(await first.done, { code: 0, t: 'first\n' });
+  const lost = start('setTimeout(function(){process.exit(3)},300)', 48);
+  fs.unlinkSync(lost.file);
+  const r = await lost.done;
+  assert.equal(r.code, 3);
+  assert.match(r.t, /log was deleted/);
 });
 test('run: keeps the exit code, trims long output, prints short output as is', async () => {
   const go = async (js) => { let t = ''; const code = await run([process.execPath, '-e', js], cfg, (s) => { t += s; }); return { code, t }; };

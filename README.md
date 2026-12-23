@@ -27,7 +27,7 @@ To check it works, ask Claude Code to run a build or your tests. Long output sho
 | Shows both limits, weekly pace and context size under the prompt, and logs them | Yes | No | No |
 | Compacts long conversations at 200,000 tokens rather than about 400,000 | Yes | No | No |
 
-Mixed commands such as `npm test && git diff` pass through unchanged so the diff stays intact. Targeted reads such as `Get-Content package-lock.json -Tail 10` and `bat --line-range 1:5 package-lock.json` also pass through. When output exceeds the size cap, diagnostic lines take priority over routine opening and closing lines. The footer points to the full log when available.
+Mixed commands such as `npm test && git diff` pass through unchanged so the diff stays intact. A build chained with commands that print next to nothing, such as `source .venv/bin/activate && pytest` or `rm -rf dist && npm run build`, is still trimmed. Targeted reads such as `Get-Content package-lock.json -Tail 10` and `bat --line-range 1:5 package-lock.json` also pass through. When output exceeds the size cap, the last lines are kept first, in up to a quarter of the space, so the final result survives. Diagnostic lines come next, then routine output. The footer points to the full log when available.
 
 ## Measured
 
@@ -75,7 +75,7 @@ Optional. Create `~/.thrift/config.json` with any of these:
 }
 ```
 
-`"wrap": false` stops trimming failed builds in Claude Code and all builds in Codex. `"staleMinutes": 0` turns off the pause.
+`"wrap": false` stops trimming failed builds in Claude Code and all builds in Codex. `"staleMinutes": 0` turns off the pause. Logs are kept for at least an hour whatever `keepRawHours` says, so that one build cannot delete the log of another that is still running. A negative number keeps them for good.
 
 For a second Claude Code profile, set `CLAUDE_CONFIG_DIR` to its folder and run `install claude` again.
 
