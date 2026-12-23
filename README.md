@@ -47,7 +47,7 @@ These are savings on individual outputs. Your overall saving depends on how much
 
 ## Not yet tested
 
-- **Windows.** Built for it, but tested only on Linux. If Claude Code starts asking permission for every build, set `"wrap": false` (below).
+- **The live apps on Windows.** The tests pass there, including every generated command in Git Bash and PowerShell, but Claude Code and Codex themselves have only been run on Linux. If Claude Code starts asking permission for every build, set `"wrap": false` (below).
 - **Antigravity.** Follows Google's hook documentation, but has not been run against the real app. Some users have reported hooks not firing in the IDE on Windows.
 
 ## What it changes
@@ -89,4 +89,4 @@ This takes out exactly what was added. Add `--purge` to delete the logs too.
 
 ## Develop
 
-`node --test` runs the tests. Trimming rules are in `lib/trim.mjs`, and each tool's adapter is in `lib/hooks.mjs`.
+`node --test` runs the tests. GitHub runs them on Windows and Linux at every push. Trimming rules are in `lib/trim.mjs`, and each tool's adapter is in `lib/hooks.mjs`.

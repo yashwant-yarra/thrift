@@ -97,8 +97,9 @@ test('run: keeps the exit code, trims long output, prints short output as is', a
   assert.equal(r.code, 2);
   assert.ok(r.t.includes('error boom') && r.t.includes('[thrift]') && r.t.length < 600);
   let t = '';
-  assert.equal(await run(['no-such-tool-xyz'], cfg, (s) => { t += s; }), 127);
-  assert.match(t, /command not found/);
+  const missing = await run(['no-such-tool-xyz'], cfg, (s) => { t += s; });
+  assert.equal(missing, process.platform === 'win32' ? 1 : 127); // each system's own code for a missing command
+  assert.match(t, /command not found|not recognized/);
 });
 test('antigravity: long results are replaced, short ones pass', () => {
   const r = (result) => antigravity({ toolCall: { name: 'run_command', args: { CommandLine: 'mvn test', Cwd: '/w' } }, result }, cfg);
