@@ -20,7 +20,7 @@ fs.writeFileSync(path.join(web, 'noisy.cjs'), `for (let i = 0; i < 900; i++) con
 if (process.argv[2] === '1') { console.error('AssertionError: expected 2 to be 3'); console.error('    at total (src/cart.ts:12:5)'); }
 process.exitCode = Number(process.argv[2]);`);
 
-const env = { ...process.env, HOME: home, USERPROFILE: home, NO_COLOR: '1' };
+const env = { ...process.env, HOME: home, USERPROFILE: home, TMPDIR: home, TMP: home, TEMP: home, NO_COLOR: '1' };
 for (const k of ['THRIFT_HOME', 'CLAUDE_CONFIG_DIR', 'CODEX_HOME', 'NODE_TEST_CONTEXT']) delete env[k];
 const go = (cmd, args, input) => spawnSync(cmd, args, { cwd: web, env, input, encoding: 'utf8' });
 assert.equal(go(process.execPath, [cli, 'install']).status, 0);

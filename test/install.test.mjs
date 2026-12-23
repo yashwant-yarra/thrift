@@ -10,7 +10,7 @@ const cli = fileURLToPath(new URL('../thrift.mjs', import.meta.url));
 const profile = (files) => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'thrift home '));
   for (const [f, v] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(home, f)), { recursive: true }); fs.writeFileSync(path.join(home, f), v); }
-  const env = { ...process.env, HOME: home, USERPROFILE: home };
+  const env = { ...process.env, HOME: home, USERPROFILE: home, TMPDIR: home, TMP: home, TEMP: home };
   for (const k of ['THRIFT_HOME', 'CLAUDE_CONFIG_DIR', 'CODEX_HOME']) delete env[k];
   return { home, run: (...a) => spawnSync(process.execPath, [cli, ...a], { env, encoding: 'utf8' }), read: (f) => fs.readFileSync(path.join(home, f), 'utf8'), env };
 };
@@ -65,4 +65,27 @@ test('the installed copy runs on its own, and a hook given nonsense stays silent
   const app = path.join(p.home, '.thrift/app/thrift.mjs');
   assert.equal(execFileSync(process.execPath, [app, 'hook', 'claude'], { env: p.env, input: 'not json', encoding: 'utf8' }), '');
   assert.match(p.read('.thrift/errors.log'), /hook claude/);
+});
+
+test('codex: temporary fallback logs expire and purge only removes Thrift outputs', () => {
+  const p = profile({});
+  const tmp = path.join(p.home, 'thrift');
+  const blocker = path.join(p.home, '.thrift');
+  fs.writeFileSync(blocker, 'block writes to the normal log directory');
+  fs.writeFileSync(path.join(p.home, 'noisy.cjs'), 'console.log("PASS sample\\n".repeat(500))');
+  const run = () => p.run('run', process.execPath, path.join(p.home, 'noisy.cjs'));
+  const first = run();
+  assert.equal(first.status, 0, first.stderr);
+  const old = path.join(tmp, fs.readdirSync(tmp).find((n) => n.endsWith('.log')));
+  const unrelated = path.join(tmp, 'other.log');
+  fs.writeFileSync(unrelated, 'keep');
+  fs.utimesSync(old, 1, 1);
+  fs.utimesSync(unrelated, 1, 1);
+  const second = run();
+  assert.equal(second.status, 0, second.stderr);
+  assert.ok(!fs.existsSync(old));
+  assert.ok(fs.readdirSync(tmp).some((n) => /^\d.*\.log$/.test(n)));
+  fs.unlinkSync(blocker);
+  assert.equal(p.run('uninstall', '--purge').status, 0);
+  assert.deepEqual(fs.readdirSync(tmp), ['other.log']);
 });
