@@ -2,7 +2,7 @@
 // thrift: keeps wasteful text out of Claude Code, Codex and Antigravity. No dependencies, no network.
 import fs from 'node:fs';
 import path from 'node:path';
-import { HOME, readText } from './lib/store.mjs';
+import { HOME } from './lib/store.mjs';
 
 const [cmd, ...args] = process.argv.slice(2);
 const stdin = () => JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
@@ -26,7 +26,12 @@ switch (cmd) {
   case 'show': {
     const [file, status] = args;
     process.exitCode = status === 'ok' ? 0 : 1;
-    try { console.log((await import('./lib/hooks.mjs')).show(file, status === 'ok')); } catch { try { console.log(readText(file)); } catch { /* no file, no output */ } }
+    try {
+      console.log((await import('./lib/hooks.mjs')).show(file, status === 'ok'));
+    } catch {
+      console.error('thrift: unable to show the requested raw log');
+      process.exitCode = 1;
+    }
     break;
   }
   case 'run': process.exitCode = await (await import('./lib/hooks.mjs')).run(args); break;

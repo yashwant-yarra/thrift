@@ -3,12 +3,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const HOME = fs.mkdtempSync(path.join(os.tmpdir(), 'thrift-test-'));
 process.env.THRIFT_HOME = HOME;
+process.env.TMPDIR = process.env.TEMP = process.env.TMP = HOME;
 const { claude, codex, antigravity, wrapCommand, show, run, sessionLoad } = await import('../lib/hooks.mjs');
 const { statusLine, pace, report } = await import('../lib/status.mjs');
-const { DEFAULT_CONFIG: cfg } = await import('../lib/store.mjs');
+const { DEFAULT_CONFIG: cfg, RAW, newRawPath, saveRaw } = await import('../lib/store.mjs');
+const cli = fileURLToPath(new URL('../thrift.mjs', import.meta.url));
 const mvn = fs.readFileSync(new URL('./samples/mvn-test-fail.txt', import.meta.url), 'utf8');
 const out = (r) => r?.hookSpecificOutput;
 
@@ -28,19 +32,33 @@ test('claude: the rest of the tool input is passed through unchanged', () => {
   assert.equal(r.permissionDecision, undefined, 'must not approve the command on the user\'s behalf');
 });
 test('show: short output is printed whole and its file removed; missing file is explained', () => {
-  const f = path.join(HOME, 'short.log');
-  fs.writeFileSync(f, 'BUILD SUCCESS\n');
+  const f = saveRaw('BUILD SUCCESS\n');
   assert.equal(show(f, true, cfg), 'BUILD SUCCESS');
   assert.ok(!fs.existsSync(f));
   assert.match(show(f, false, cfg), /failed before/);
 });
 test('show: failed output is trimmed and points at the full file, which stays', () => {
-  const f = path.join(HOME, 'raw', 'x.log');
-  fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, mvn);
+  const f = saveRaw(mvn);
   const t = show(f, false, cfg);
   assert.ok(t.includes('BUILD FAILURE') && t.includes(f.replace(/\\/g, '/')));
   assert.equal(fs.readFileSync(f, 'utf8'), mvn);
+});
+test('show CLI refuses unrelated paths and files without printing or deleting them', () => {
+  fs.mkdirSync(RAW, { recursive: true });
+  for (const f of [path.join(HOME, path.basename(newRawPath())), path.join(RAW, 'notes.log')]) {
+    fs.writeFileSync(f, 'unrelated content');
+    const r = spawnSync(process.execPath, [cli, 'show', f, 'ok'], { encoding: 'utf8' });
+    assert.notEqual(r.status, 0);
+    assert.doesNotMatch(r.stdout + r.stderr, /unrelated content/);
+    assert.equal(fs.readFileSync(f, 'utf8'), 'unrelated content');
+  }
+});
+test('show refuses a linked file even with a valid log name', { skip: process.platform === 'win32' }, () => {
+  const f = newRawPath();
+  fs.mkdirSync(RAW, { recursive: true });
+  fs.symlinkSync(cli, f);
+  assert.throws(() => show(f, true, cfg));
+  assert.ok(fs.lstatSync(f).isSymbolicLink());
 });
 test('claude: successful output is replaced in the shape Claude Code expects', () => {
   const r = out(claude({ hook_event_name: 'PostToolUse', tool_name: 'Bash', tool_input: { command: 'cd a && mvn test' }, tool_response: { stdout: mvn, stderr: '', interrupted: false, isImage: false } }, cfg));
@@ -89,7 +107,24 @@ test('codex: builds go through the runner, keeping env and cd in front', () => {
   assert.equal(cx('git diff'), undefined);
   assert.equal(cx("npm test -- 'a b'", true), undefined);
 });
-test('codex: printing a lockfile is refused', () => assert.equal(cx('cat package-lock.json').permissionDecision, 'deny'));
+test('codex: only whole-file reads of large generated files are refused', () => {
+  fs.writeFileSync(path.join(HOME, 'package-lock.json'), 'x'.repeat(25000));
+  for (const c of ['cat package-lock.json', 'Get-Content -LiteralPath "package-lock.json" -Raw'])
+    assert.equal(cx(c, true).permissionDecision, 'deny');
+  for (const c of ['Get-Content package-lock.json -TotalCount 5', 'Get-Content -Tail 10 package-lock.json',
+    'gc -First 2 package-lock.json', 'bat --line-range 1:5 package-lock.json', 'cat package-lock.json | head'])
+    assert.equal(cx(c, true), undefined, c);
+});
+test('codex: even short runs expire old raw logs and leave other files intact', async () => {
+  const old = saveRaw('expired');
+  const fresh = saveRaw('fresh');
+  const unrelated = path.join(RAW, 'keep.log');
+  fs.writeFileSync(unrelated, 'keep');
+  for (const f of [old, unrelated]) fs.utimesSync(f, 1, 1);
+  assert.equal(await run([process.execPath, '-v'], cfg, () => {}), 0);
+  assert.equal(fs.existsSync(old), false);
+  for (const f of [fresh, unrelated]) assert.ok(fs.existsSync(f));
+});
 test('run: keeps the exit code, trims long output, prints short output as is', async () => {
   const go = async (js) => { let t = ''; const code = await run([process.execPath, '-e', js], cfg, (s) => { t += s; }); return { code, t }; };
   assert.deepEqual(await go('console.log("hi");process.exit(7)'), { code: 7, t: 'hi\n' });
