@@ -2,7 +2,7 @@
 // thrift: keeps wasteful text out of Claude Code, Codex and Antigravity. No dependencies, no network.
 import fs from 'node:fs';
 import path from 'node:path';
-import { HOME, readText } from './lib/store.mjs';
+import { HOME, checkedRawPath, readText } from './lib/store.mjs';
 
 const [cmd, ...args] = process.argv.slice(2);
 const stdin = () => JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''));
@@ -25,8 +25,16 @@ switch (cmd) {
   }
   case 'show': {
     const [file, status] = args;
-    process.exitCode = status === 'ok' ? 0 : 1;
-    try { console.log((await import('./lib/hooks.mjs')).show(file, status === 'ok')); } catch { try { console.log(readText(file)); } catch { /* no file, no output */ } }
+    const ok = status === 'ok' || status === '0';
+    process.exitCode = ok ? 0 : (/^\d+$/.test(status || '') ? Number(status) || 1 : 1);
+    let log;
+    try { log = checkedRawPath(file); } catch {
+      console.error('thrift: unable to show the requested raw log');
+      process.exitCode = 1;
+      break;
+    }
+    // From here on it is a verified build log, so a fault in thrift must not hide it or change the exit status.
+    try { console.log((await import('./lib/hooks.mjs')).show(log, ok)); } catch { try { console.log(readText(log)); } catch { /* no file, no output */ } }
     break;
   }
   case 'run': process.exitCode = await (await import('./lib/hooks.mjs')).run(args); break;
@@ -37,11 +45,19 @@ switch (cmd) {
   }
   case 'report': console.log((await import('./lib/status.mjs')).report(Number(args[0]) || 7)); break;
   case 'install': {
-    try { process.exitCode = (await import('./lib/install.mjs')).install({ only: args.filter((a) => !a.startsWith('-')), dryRun: args.includes('--dry-run') }); } catch (e) { console.error(e.message); process.exitCode = 1; }
+    try {
+      const bad = args.find((a) => a.startsWith('-') && a !== '--dry-run');
+      if (bad) throw new Error(`Unknown option: ${bad}`);
+      process.exitCode = (await import('./lib/install.mjs')).install({ only: args.filter((a) => !a.startsWith('-')), dryRun: args.includes('--dry-run') });
+    } catch (e) { console.error(e.message); process.exitCode = 1; }
     break;
   }
   case 'uninstall': {
-    try { process.exitCode = (await import('./lib/install.mjs')).uninstall({ purge: args.includes('--purge') }); } catch (e) { console.error(e.message); process.exitCode = 1; }
+    try {
+      const bad = args.find((a) => a !== '--purge');
+      if (bad) throw new Error(`Unknown option: ${bad}`);
+      process.exitCode = (await import('./lib/install.mjs')).uninstall({ purge: args.includes('--purge') });
+    } catch (e) { console.error(e.message); process.exitCode = 1; }
     break;
   }
   default:

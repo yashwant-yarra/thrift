@@ -22,12 +22,12 @@ To check it works, ask Claude Code to run a build or your tests. Long output sho
 | | Claude Code | Codex | Antigravity |
 |---|---|---|---|
 | Trims build and test output: keeps failures, messages, line numbers and your own stack frames; drops passes, downloads, banners and framework frames | Yes | Yes | Yes |
-| Refuses whole-file reads of lockfiles, minified files and large logs or data files; slices and searches still work | Yes | Lockfiles only | No |
+| Refuses whole-file reads of lockfiles, minified files and large logs or data files; slices and searches still work | Yes | Lockfiles only | Yes |
 | Pauses once before you resume a large session idle for over an hour | Yes | No | No |
 | Shows both limits, weekly pace and context size under the prompt, and logs them | Yes | No | No |
 | Compacts long conversations at 200,000 tokens rather than about 400,000 | Yes | No | No |
 
-It never trims `cat`, `git diff`, `grep` or anything the agent has already piped or redirected. Full output is kept for 48 hours, and the agent is told where.
+Mixed commands such as `npm test && git diff` pass through unchanged so the diff stays intact. A build chained with commands that print next to nothing, such as `source .venv/bin/activate && pytest` or `rm -rf dist && npm run build`, is still trimmed. Targeted reads such as `Get-Content package-lock.json -Tail 10` and `bat --line-range 1:5 package-lock.json` also pass through. When output exceeds the size cap, the last lines are kept first, in up to a quarter of the space, so the final result survives. Diagnostic lines come next, then routine output. The footer points to the full log when available.
 
 ## Measured
 
@@ -48,7 +48,7 @@ These are savings on individual outputs. Your overall saving depends on how much
 ## Not yet tested
 
 - **The live apps on Windows.** The tests pass there, including every generated command in Git Bash and PowerShell, but Claude Code and Codex themselves have only been run on Linux. If Claude Code starts asking permission for every build, set `"wrap": false` (below).
-- **Antigravity.** Follows Google's hook documentation, but has not been run against the real app. Some users have reported hooks not firing in the IDE on Windows.
+- **Antigravity.** Follows Google's hook documentation (`PreToolUse` on `run_command|view_file`), but has not been run against the real app. Some users have reported hooks not firing in the IDE on Windows.
 
 ## What it changes
 
@@ -58,7 +58,7 @@ These are savings on individual outputs. Your overall saving depends on how much
 
 Each file is backed up to `~/.thrift/backup` first. Your own permission rules still decide which commands may run in Claude Code.
 
-Full output can contain secrets your builds print. It stays in `~/.thrift/raw`, or in the system temp folder when Codex's sandbox allows nothing else.
+Full output can contain secrets your builds print. It stays in `~/.thrift/raw`, or in a per-user folder under the system temp directory when Codex's sandbox allows nothing else. Thrift checks for expired logs in both places before capturing new output, including on Codex and Antigravity runs. The default retention is 48 hours. There is no background cleanup while Thrift is idle.
 
 ## Settings
 
@@ -68,6 +68,7 @@ Optional. Create `~/.thrift/config.json` with any of these:
 {
   "minChars": 3000,
   "buildCap": 9500,
+  "otherCap": 16000,
   "wrap": true,
   "staleMinutes": 60,
   "staleTokens": 60000,
@@ -75,7 +76,7 @@ Optional. Create `~/.thrift/config.json` with any of these:
 }
 ```
 
-`"wrap": false` stops trimming failed builds in Claude Code and all builds in Codex. `"staleMinutes": 0` turns off the pause.
+`"wrap": false` stops trimming failed builds in Claude Code and all builds in Codex and Antigravity. `"staleMinutes": 0` turns off the pause. Logs are kept for at least an hour whatever `keepRawHours` says, so that one build cannot delete the log of another that is still running. A negative number keeps them for good.
 
 For a second Claude Code profile, set `CLAUDE_CONFIG_DIR` to its folder and run `install claude` again.
 
@@ -85,7 +86,7 @@ For a second Claude Code profile, set `CLAUDE_CONFIG_DIR` to its folder and run 
 node thrift.mjs uninstall
 ```
 
-This takes out exactly what was added. Add `--purge` to delete the logs too.
+This takes out exactly what was added. Add `--purge` to remove the Thrift home directory (including settings, backups and logs) and Thrift's fallback logs and savings file in the current system temp folder.
 
 ## Develop
 
